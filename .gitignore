@@ -1,2 +1,11 @@
-data/
 .venv/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.pdf
+mlruns/
+**/results/checkpoints/
+**/results/*.parquet
+**/results/adult_processed.csv
+**/results/profiler_trace.json

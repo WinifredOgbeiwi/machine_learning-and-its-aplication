@@ -1,0 +1,22 @@
+{
+  "linear_layer_784_to_256": {
+    "formula": "2 * in * out",
+    "values": "2 * 784 * 256",
+    "flops": 401408
+  },
+  "conv2d_1_to_16_k3_28x28": {
+    "formula": "2 * K * K * C_in * C_out * H_out * W_out",
+    "values": "2 * 3 * 3 * 1 * 16 * 28 * 28",
+    "flops": 225792
+  },
+  "attention_self_attn_seq16_d64": {
+    "formula": "QKV: 2*seq*d*3*d + scores: 2*seq^2*d + attn*V: 2*seq^2*d + out: 2*seq*d*d",
+    "values": {
+      "qkv": 393216,
+      "scores": 32768,
+      "attn_v": 32768,
+      "out_proj": 131072
+    },
+    "flops": 589824
+  }
+}

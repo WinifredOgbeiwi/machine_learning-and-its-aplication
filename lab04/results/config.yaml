@@ -1,0 +1,9 @@
+dataset: adult openml v2
+seed: 42
+split: 70/30 stratified
+impute: median/mode on train
+clip: p01-p99 on train
+derived:
+- capital_net
+- hours_per_age
+sha256: 7ee870bef87e4498ae17a9865567b01711d73026fd2b359446a3cd10c603ea55

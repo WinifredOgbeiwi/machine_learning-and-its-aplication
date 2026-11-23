@@ -1,0 +1,111 @@
+{
+  "baseline": {
+    "tag": "baseline",
+    "acc": 0.88,
+    "params": 1028106,
+    "dense_kb": 4019.814453125,
+    "sparse_kb": 8032.078125,
+    "latency_ms": 2.06389999948442,
+    "energy_proxy": 8296.49504773215,
+    "nonzero": 1028106
+  },
+  "global_pruning": [
+    {
+      "sparsity": 0.0,
+      "acc": 0.88
+    },
+    {
+      "sparsity": 0.25,
+      "acc": 0.9115
+    },
+    {
+      "sparsity": 0.5,
+      "acc": 0.9117
+    },
+    {
+      "sparsity": 0.75,
+      "acc": 0.9042
+    },
+    {
+      "sparsity": 0.9,
+      "acc": 0.9087
+    },
+    {
+      "sparsity": 0.95,
+      "acc": 0.8978
+    }
+  ],
+  "layer_pruning": [
+    {
+      "sparsity": 0.0,
+      "acc": 0.88
+    },
+    {
+      "sparsity": 0.25,
+      "acc": 0.9169
+    },
+    {
+      "sparsity": 0.5,
+      "acc": 0.9045
+    },
+    {
+      "sparsity": 0.75,
+      "acc": 0.8931
+    },
+    {
+      "sparsity": 0.9,
+      "acc": 0.8851
+    },
+    {
+      "sparsity": 0.95,
+      "acc": 0.8055
+    }
+  ],
+  "structured_pruning": [
+    {
+      "filter_frac": 0.1,
+      "weight_sparsity": 0.09087973419083246,
+      "acc": 0.9077
+    },
+    {
+      "filter_frac": 0.25,
+      "weight_sparsity": 0.2333767140742297,
+      "acc": 0.9127
+    },
+    {
+      "filter_frac": 0.5,
+      "weight_sparsity": 0.4667534281484594,
+      "acc": 0.9052
+    }
+  ],
+  "pruned90": {
+    "tag": "global_prune_0.9",
+    "acc": 0.9087,
+    "params": 1028106,
+    "dense_kb": 4019.814453125,
+    "sparse_kb": 810.03125,
+    "latency_ms": 1.9499000009091105,
+    "energy_proxy": 7838.236205802893,
+    "nonzero": 103684
+  },
+  "student_kd": {
+    "tag": "student_kd",
+    "acc": 0.8477,
+    "params": 101578,
+    "dense_kb": 400.076171875,
+    "sparse_kb": 793.578125,
+    "latency_ms": 0.9746499999891967,
+    "energy_proxy": 389.9342409136466,
+    "nonzero": 101578
+  },
+  "student_ce": {
+    "tag": "student_ce",
+    "acc": 0.8599,
+    "params": 101578,
+    "dense_kb": 400.076171875,
+    "sparse_kb": 793.578125,
+    "latency_ms": 0.7703500014031306,
+    "energy_proxy": 308.19867956526537,
+    "nonzero": 101578
+  }
+}

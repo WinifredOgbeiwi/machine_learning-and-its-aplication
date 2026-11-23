@@ -1,0 +1,12 @@
+{
+  "rows": 48842,
+  "cols": 15,
+  "missing": {
+    "workclass": 2799,
+    "occupation": 2809,
+    "native-country": 857
+  },
+  "duplicates": 52,
+  "violations": [],
+  "dropped": 0
+}

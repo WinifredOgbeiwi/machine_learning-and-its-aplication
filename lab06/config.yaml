@@ -1,0 +1,16 @@
+seed: 42
+model: CNN
+data_dir: ../data
+batch_size: 128
+num_workers: 0
+epochs: 5
+optimizer: adam
+lr: 0.001
+momentum: 0.9
+scheduler: null
+grad_accum_steps: 1
+checkpoint_dir: results/checkpoints
+checkpoint_name: last.pt
+mlflow_experiment: lab06_cnn
+mlflow_tracking_uri: mlruns
+device: cpu
