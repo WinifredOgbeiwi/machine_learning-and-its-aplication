@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-08T20:09:39.982571+00:00",
+  "workflow": ".github/workflows/lab10-ci.yml",
+  "note": "Local CI evidence only \u2014 no GitHub push.",
+  "passing": {
+    "command": "pytest -q tests",
+    "exit_code": 0,
+    "log": "results/ci_local_pass.log"
+  },
+  "deliberate_fail": {
+    "command": "LAB10_REGRESSION_THRESHOLD=0.99 pytest -q tests",
+    "exit_code": 1,
+    "log": "results/ci_local_fail.log",
+    "mechanism": "Impossible accuracy gate forces regression test to fail"
+  },
+  "model_path": "C:\\Users\\winif\\ML\\lab_tasks\\repo\\lab08\\results\\baseline.pt"
+}

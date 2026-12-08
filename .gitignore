@@ -9,3 +9,7 @@ mlruns/
 **/results/*.parquet
 **/results/adult_processed.csv
 **/results/profiler_trace.json
+lab10/logs/requests.jsonl
+lab10/logs/alerts.jsonl
+lab10/results/locust_*.csv
+workshop/

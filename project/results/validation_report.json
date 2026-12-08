@@ -1,0 +1,13 @@
+{
+  "source": "coastalcph/lex_glue / ledgar",
+  "license": "CC BY 4.0",
+  "n_train": 60000,
+  "n_val": 10000,
+  "n_test": 10000,
+  "n_classes": 100,
+  "empty_texts_train": 0,
+  "avg_chars_train": 707.6755333333333,
+  "label_min": 0,
+  "label_max": 99,
+  "dropped": 0
+}

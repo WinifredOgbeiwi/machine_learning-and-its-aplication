@@ -1,0 +1,44 @@
+{
+  "clean": {
+    "ks_statistic": 0.008240000000000025,
+    "ks_pvalue": 0.06671773975877993,
+    "psi": 0.00045576818370144035,
+    "alert": false,
+    "thresholds": {
+      "ks_p": 0.01,
+      "psi": 0.2
+    },
+    "n_recent_images": 200
+  },
+  "shifted": {
+    "ks_statistic": 0.68034,
+    "ks_pvalue": 0.0,
+    "psi": 8.598210744394308,
+    "alert": true,
+    "thresholds": {
+      "ks_p": 0.01,
+      "psi": 0.2
+    },
+    "n_recent_images": 200
+  },
+  "retrain_policy": {
+    "drift_alert_consecutive_days": 3,
+    "accuracy_drop_absolute": 0.05,
+    "actions": [
+      "page on-call / open incident",
+      "freeze risky deploys",
+      "kick off evaluation on latest labeled holdout",
+      "retrain candidate and require regression gate before promote"
+    ]
+  },
+  "technical_debt": [
+    {
+      "source": "Training Normalize constants duplicated in preprocess vs historical training scripts",
+      "why_hidden": "Silent train/serve skew if Labs 7\u20139 change MEAN/STD but serving is not updated"
+    },
+    {
+      "source": "Request JSONL grows unbounded on local disk with no rotation/retention",
+      "why_hidden": "Works in demo; in production fills disk and slows ops without an SLO alert"
+    }
+  ]
+}

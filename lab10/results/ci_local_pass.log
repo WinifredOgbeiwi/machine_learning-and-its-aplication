@@ -1,0 +1,16 @@
+.........                                                                [100%]
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\winif\ML\lab_tasks\repo\.venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+..\.venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\winif\ML\lab_tasks\repo\.venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+..\.venv\Lib\site-packages\torch\cuda\__init__.py:56
+  C:\Users\winif\ML\lab_tasks\repo\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+    import pynvml  # type: ignore[import]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 3 warnings in 10.59s

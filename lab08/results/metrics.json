@@ -1,0 +1,114 @@
+{
+  "backend": "fbgemm",
+  "manual_quantization": {
+    "shape": [
+      64,
+      1,
+      3,
+      3
+    ],
+    "bits": {
+      "8": {
+        "per_tensor_mse": 1.0595862249829224e-06,
+        "per_channel_mse": 5.392216735344846e-07,
+        "per_tensor_scale": 0.003607157850638032,
+        "per_channel_mean_scale": 0.0026496718637645245,
+        "scale_formula": "max(|W|)/127",
+        "zero_point": 0
+      },
+      "4": {
+        "per_tensor_mse": 0.0003464572364464402,
+        "per_channel_mse": 0.0001681196881690994,
+        "per_tensor_scale": 0.06544414907693863,
+        "per_channel_mean_scale": 0.04807261750102043,
+        "scale_formula": "max(|W|)/7",
+        "zero_point": 0
+      },
+      "2": {
+        "per_tensor_mse": 0.02052070014178753,
+        "per_channel_mse": 0.009298697113990784,
+        "per_tensor_scale": 0.458109050989151,
+        "per_channel_mean_scale": 0.3365083336830139,
+        "scale_formula": "max(|W|)/1",
+        "zero_point": 0
+      }
+    }
+  },
+  "variants": [
+    {
+      "tag": "baseline",
+      "acc": 0.88,
+      "size_kb": 4020.580078125,
+      "latency_ms": 2.4516499834135175,
+      "params": 1028106
+    },
+    {
+      "tag": "pruned",
+      "acc": 0.9047,
+      "size_kb": 4020.580078125,
+      "latency_ms": 2.2044499637559056
+    },
+    {
+      "tag": "distilled",
+      "acc": 0.857,
+      "size_kb": 400.70703125,
+      "latency_ms": 0.9077000431716442
+    },
+    {
+      "tag": "dynamic_quant",
+      "acc": 0.8798,
+      "size_kb": 3822.451171875,
+      "latency_ms": 2.326300018467009,
+      "backend": "fbgemm",
+      "targets": "Linear"
+    },
+    {
+      "tag": "static_quant",
+      "acc": 0.8789,
+      "size_kb": 1033.7421875,
+      "latency_ms": 1.1448999866843224,
+      "backend": "fbgemm",
+      "calibration_n": 500,
+      "calibration_note": "Calibration subset must mirror real input distributions (scale, contrast, class mix); biased calib \u2192 wrong activation ranges \u2192 clipped or wasted bins \u2192 accuracy drop."
+    },
+    {
+      "tag": "pruned+dynamic_quant",
+      "acc": 0.9046,
+      "size_kb": 3822.451171875,
+      "latency_ms": 4.481649957597256
+    },
+    {
+      "tag": "distilled+dynamic_quant",
+      "acc": 0.8554,
+      "size_kb": 376.265625,
+      "latency_ms": 1.1915500508621335
+    },
+    {
+      "tag": "distilled+static_quant",
+      "acc": 0.8523,
+      "size_kb": 114.685546875,
+      "latency_ms": 0.7043499499559402
+    },
+    {
+      "tag": "onnx_runtime",
+      "acc": 0.88,
+      "size_kb": 4019.05078125,
+      "latency_ms": 0.7077499758452177,
+      "max_abs_diff": 4.76837158203125e-07,
+      "within_1e-4": true
+    }
+  ],
+  "onnx": {
+    "path": "results/baseline.onnx",
+    "max_abs_diff": 4.76837158203125e-07,
+    "within_1e-4": true,
+    "latency_ms": 0.7077499758452177
+  },
+  "deploy_choices": {
+    "Cloud": "baseline or ONNX Runtime \u2014 highest accuracy; size/latency less critical",
+    "Edge": "static_quant or pruned+dynamic_quant \u2014 good accuracy with smaller footprint",
+    "Mobile": "distilled+dynamic_quant \u2014 ~100k params, INT8 Linear, low latency",
+    "TinyML": "distilled+static_quant \u2014 smallest practical CPU variant here"
+  },
+  "calibration_rationale": "Calibration subset must mirror real input distributions (scale, contrast, class mix); biased calib \u2192 wrong activation ranges \u2192 clipped or wasted bins \u2192 accuracy drop."
+}

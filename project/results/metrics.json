@@ -1,0 +1,24 @@
+{
+  "model": "TfidfVectorizer(max_features=50k, 1-2gram) + LogisticRegression",
+  "val": {
+    "accuracy": 0.8631,
+    "micro_f1": 0.8631,
+    "macro_f1": 0.7943988536981375
+  },
+  "test": {
+    "accuracy": 0.8644,
+    "micro_f1": 0.8644,
+    "macro_f1": 0.7968824025519445
+  },
+  "train_seconds": 126.64130270015448,
+  "size_kb": 40928.0087890625,
+  "latency_ms_median": 26.654149871319532,
+  "constraints": {
+    "latency_ms_budget": 50,
+    "size_mb_budget": 5,
+    "latency_ok": true,
+    "size_ok": false
+  },
+  "validation_report": "results/validation_report.json",
+  "model_path": "results/baseline.joblib"
+}

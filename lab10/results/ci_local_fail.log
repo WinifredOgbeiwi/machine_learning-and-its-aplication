@@ -1,0 +1,45 @@
+........F                                                                [100%]
+================================== FAILURES ===================================
+________________________ test_regression_accuracy_gate ________________________
+
+    def test_regression_accuracy_gate():
+      model = load_model()
+      tfm = transforms.Compose([
+          transforms.ToTensor(),
+          transforms.Normalize((0.2860,), (0.3530,)),
+      ])
+      test_set = datasets.FashionMNIST(DATA, train=False, download=True, transform=tfm)
+      idx = torch.randperm(len(test_set), generator=torch.Generator().manual_seed(SEED))[:N]
+      loader = DataLoader(Subset(test_set, idx.tolist()), batch_size=64)
+    
+      correct = total = 0
+      model.eval()
+      with torch.no_grad():
+        for x, y in loader:
+          correct += (model(x).argmax(1) == y).sum().item()
+          total += y.size(0)
+      acc = correct / total
+>     assert acc >= REGRESSION_THRESHOLD, (
+          f"regression failed: acc={acc:.4f} < threshold={REGRESSION_THRESHOLD:.4f}"
+      )
+E     AssertionError: regression failed: acc=0.8950 < threshold=0.9900
+E     assert 0.895 >= 0.99
+
+tests\test_regression.py:37: AssertionError
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\winif\ML\lab_tasks\repo\.venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+..\.venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\winif\ML\lab_tasks\repo\.venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+..\.venv\Lib\site-packages\torch\cuda\__init__.py:56
+  C:\Users\winif\ML\lab_tasks\repo\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+    import pynvml  # type: ignore[import]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_regression.py::test_regression_accuracy_gate - AssertionErr...
+1 failed, 8 passed, 3 warnings in 6.57s

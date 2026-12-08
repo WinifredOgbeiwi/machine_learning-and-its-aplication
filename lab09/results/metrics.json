@@ -1,0 +1,217 @@
+{
+  "machine": {
+    "cpu": "AMD Ryzen 5 7530U with Radeon Graphics",
+    "cores": 6,
+    "logical_processors": 12,
+    "os": "Windows 10",
+    "python": "3.11.8",
+    "torch": "2.3.1+cpu",
+    "onnxruntime": "1.18.0",
+    "seed": 42,
+    "warmup": 10,
+    "reps": 100,
+    "protocol": "lab09/protocol.md"
+  },
+  "latency_single": {
+    "p50_ms": 2.373900031670928,
+    "p95_ms": 3.7663550581783047,
+    "p99_ms": 4.832581968512389,
+    "mean_ms": 2.552048999350518,
+    "std_ms": 0.6018249970411151,
+    "min_ms": 1.904600067064166,
+    "max_ms": 5.385200027376413,
+    "cold_start_ms": 34.590600058436394
+  },
+  "throughput_by_batch": [
+    {
+      "batch": 1,
+      "mean_latency_ms": 2.561250999569893,
+      "throughput_samples_s": 390.4342058501602
+    },
+    {
+      "batch": 2,
+      "mean_latency_ms": 4.331105996388942,
+      "throughput_samples_s": 461.7758146920208
+    },
+    {
+      "batch": 4,
+      "mean_latency_ms": 5.393323013558984,
+      "throughput_samples_s": 741.6577849952383
+    },
+    {
+      "batch": 8,
+      "mean_latency_ms": 9.510767024476081,
+      "throughput_samples_s": 841.1519259605348
+    },
+    {
+      "batch": 16,
+      "mean_latency_ms": 20.756122996099293,
+      "throughput_samples_s": 770.8568697057195
+    },
+    {
+      "batch": 32,
+      "mean_latency_ms": 29.693745004478842,
+      "throughput_samples_s": 1077.6680406992548
+    },
+    {
+      "batch": 64,
+      "mean_latency_ms": 58.54234599508345,
+      "throughput_samples_s": 1093.225748168256
+    },
+    {
+      "batch": 128,
+      "mean_latency_ms": 122.04059100709856,
+      "throughput_samples_s": 1048.8313678565748
+    }
+  ],
+  "throughput_plateau_batch": 16,
+  "thread_scaling": [
+    {
+      "threads": 1,
+      "mean_latency_ms": 3.9909300161525603,
+      "speedup": 1.0,
+      "ideal_speedup": 1.0
+    },
+    {
+      "threads": 2,
+      "mean_latency_ms": 2.9334449977613986,
+      "speedup": 1.3604925332495277,
+      "ideal_speedup": 2.0
+    },
+    {
+      "threads": 4,
+      "mean_latency_ms": 2.8780059842392802,
+      "speedup": 1.3866996934710858,
+      "ideal_speedup": 4.0
+    },
+    {
+      "threads": 8,
+      "mean_latency_ms": 2.466886010952294,
+      "speedup": 1.6178007408667978,
+      "ideal_speedup": 8.0
+    },
+    {
+      "threads": 12,
+      "mean_latency_ms": 15.85974299814552,
+      "speedup": 0.2516390093218547,
+      "ideal_speedup": 12.0
+    }
+  ],
+  "roofline": {
+    "peak_flops_GFLOPs": 432.0,
+    "peak_bw_GBs": 51.2,
+    "ridge_flop_per_byte": 8.4375,
+    "peak_source": "Ryzen 5 7530U: ~6c\u00d74.5GHz\u00d716 FP32 FLOP/cyc \u2248 432 GFLOP/s; DDR4-3200 dual-channel \u2248 51.2 GB/s",
+    "gemm": [
+      {
+        "n": 128,
+        "time_s": 0.0018091760063543916,
+        "achieved_flops": 2318350445.323337,
+        "achieved_gflops": 2.318350445323337,
+        "arithmetic_intensity": 21.333333333333332,
+        "ridge_flop_per_byte": 8.4375,
+        "classification": "compute-bound",
+        "frac_of_peak_flops": 0.005366551956766984
+      },
+      {
+        "n": 256,
+        "time_s": 0.0007463760068640113,
+        "achieved_flops": 44956471927.578415,
+        "achieved_gflops": 44.95647192757841,
+        "arithmetic_intensity": 42.666666666666664,
+        "ridge_flop_per_byte": 8.4375,
+        "classification": "compute-bound",
+        "frac_of_peak_flops": 0.10406590723976485
+      },
+      {
+        "n": 512,
+        "time_s": 0.0037776720197871326,
+        "achieved_flops": 71058433499.24434,
+        "achieved_gflops": 71.05843349924434,
+        "arithmetic_intensity": 85.33333333333333,
+        "ridge_flop_per_byte": 8.4375,
+        "classification": "compute-bound",
+        "frac_of_peak_flops": 0.16448711458158413
+      },
+      {
+        "n": 1024,
+        "time_s": 0.016032690019346773,
+        "achieved_flops": 133944063373.55832,
+        "achieved_gflops": 133.94406337355832,
+        "arithmetic_intensity": 170.66666666666666,
+        "ridge_flop_per_byte": 8.4375,
+        "classification": "compute-bound",
+        "frac_of_peak_flops": 0.31005570225360723
+      },
+      {
+        "n": 2048,
+        "time_s": 0.139705070015043,
+        "achieved_flops": 122972410250.75272,
+        "achieved_gflops": 122.97241025075272,
+        "arithmetic_intensity": 341.3333333333333,
+        "ridge_flop_per_byte": 8.4375,
+        "classification": "compute-bound",
+        "frac_of_peak_flops": 0.2846583570619276
+      }
+    ],
+    "elementwise_add": [
+      {
+        "n": 1000000,
+        "time_s": 0.0005073100018004576,
+        "achieved_bw_GBs": 23.65417586369608,
+        "arithmetic_intensity": 0.08333333333333333,
+        "classification": "memory-bound",
+        "frac_of_peak_bw": 0.46199562233781405
+      },
+      {
+        "n": 4000000,
+        "time_s": 0.006000276654958725,
+        "achieved_bw_GBs": 7.999631143729353,
+        "arithmetic_intensity": 0.08333333333333333,
+        "classification": "memory-bound",
+        "frac_of_peak_bw": 0.15624279577596392
+      },
+      {
+        "n": 16000000,
+        "time_s": 0.02733380999416113,
+        "achieved_bw_GBs": 7.024267749026345,
+        "arithmetic_intensity": 0.08333333333333333,
+        "classification": "memory-bound",
+        "frac_of_peak_bw": 0.1371927294731708
+      }
+    ]
+  },
+  "carbon": {
+    "training_one_pass_2048": {
+      "tag": "train",
+      "emissions_kg": 5.095271262468785e-05,
+      "energy_kwh": 8.046503411833944e-05,
+      "note": "Estimate only: CodeCarbon uses power models / grid carbon intensity, not a hardware wattmeter; short runs amplify relative error."
+    },
+    "inference_500": {
+      "tag": "infer",
+      "emissions_kg": 9.213095361191227e-06,
+      "energy_kwh": 1.454941247258685e-05,
+      "note": "Estimate only: CodeCarbon uses power models / grid carbon intensity, not a hardware wattmeter; short runs amplify relative error."
+    }
+  },
+  "pytorch_vs_onnx": {
+    "pytorch_p50_runs_ms": [
+      1.9651000620797276,
+      1.9912999123334885,
+      2.507450059056282
+    ],
+    "onnx_p50_runs_ms": [
+      0.5814000032842159,
+      0.589099945500493,
+      0.6026501068845391
+    ],
+    "pytorch_mean_p50_ms": 2.154616677823166,
+    "onnx_mean_p50_ms": 0.591050018556416,
+    "pytorch_run_std_ms": 0.24972004888491287,
+    "onnx_run_std_ms": 0.008784221249820418,
+    "abs_delta_ms": 1.5635666592667499,
+    "difference_exceeds_variation": true,
+    "winner": "onnxruntime"
+  }
+}
